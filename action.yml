@@ -1,0 +1,29 @@
+name: "ST2 Repo & GitHub Actions Security Auditor"
+description: "Zero-dependency audit of your checkout: workflow script injection, pull_request_target, unpinned actions, secret leaks, Dockerfile and package.json risks."
+author: "ST2"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  fail-on-severity:
+    description: "Fail the step if a finding at or above this severity exists (critical, high, medium, low, none)."
+    required: false
+    default: "critical"
+  max-files:
+    description: "Maximum number of files to scan."
+    required: false
+    default: "50"
+outputs:
+  score:
+    description: "Security score 0-100"
+  grade:
+    description: "Letter grade A-F"
+  critical-count:
+    description: "Number of critical findings"
+  high-count:
+    description: "Number of high findings"
+  summary:
+    description: "One-line summary"
+runs:
+  using: "node20"
+  main: "dist/index.js"
